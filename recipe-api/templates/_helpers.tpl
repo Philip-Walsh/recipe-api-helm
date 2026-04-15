@@ -50,13 +50,3 @@ app.kubernetes.io/name: {{ include "recipe-api.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
-{{/*
-Create the name of the service account to use
-*/}}
-{{- define "recipe-api.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "recipe-api.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
-{{- end }}
-{{- end }}
