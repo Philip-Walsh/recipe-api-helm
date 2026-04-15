@@ -1,1 +1,1 @@
-# recipie-api-helm
+# recipe-api-helm
